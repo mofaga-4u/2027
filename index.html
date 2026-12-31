@@ -136,10 +136,7 @@ body{
 }
 </style>
 <body>
-<audio id="bgm" loop preload="auto" playsinline>
-  <source src="music.m4a" type="audio/mp4">
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgm" src="song.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
 <div class="scene">
   <div class="sky-area" id="skyArea">
     <div class="stars" id="stars"></div>
@@ -178,100 +175,33 @@ body{
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rnd(a,b){ return a + Math.random()*(b-a); }
 
-/* ==================== music: the reel's track ==================== */
+/* ==================== music: the reel's song, and nothing else ==================== */
 var bgm = document.getElementById('bgm');
-var musicWanted = false, musicMuted = false, mFade = null, MUSIC_LEVEL = 0.70;
-function musicVolume(to, ms){
+var musicMuted = false, musicUnlocked = false, MUSIC_LEVEL = 0.85;
+
+function musicPlay(){
   if(!bgm) return;
-  clearInterval(mFade);
-  var from = bgm.volume, t0 = Date.now();
-  if(ms <= 0){ try{ bgm.volume = to; }catch(e){} return; }
-  mFade = setInterval(function(){
-    var k = Math.min(1, (Date.now()-t0)/ms);
-    try{ bgm.volume = Math.max(0, Math.min(1, from + (to-from)*k)); }catch(e){}
-    if(k >= 1) clearInterval(mFade);
-  }, 50);
+  try{
+    bgm.volume = MUSIC_LEVEL;
+    var pr = bgm.play();
+    if(pr && pr.then){
+      pr.then(function(){ musicUnlocked = true; }).catch(function(){ /* next tap retries */ });
+    }else{
+      musicUnlocked = !bgm.paused;
+    }
+  }catch(e){}
 }
 function musicStart(){
-  if(!bgm || musicWanted) return;
-  musicWanted = true;
-  try{
-    bgm.currentTime = 0;
-    bgm.volume = 0;
-    var pr = bgm.play();
-    if(pr && pr.catch) pr.catch(function(){ musicWanted = false; });
-  }catch(e){ musicWanted = false; return; }
-  musicVolume(musicMuted ? 0 : MUSIC_LEVEL, 1400);
+  if(!bgm) return;
+  musicPlay();
+  var n = 0, iv = setInterval(function(){
+    if(++n > 12 || musicUnlocked){ clearInterval(iv); return; }
+    if(bgm.readyState >= 2) musicPlay();
+  }, 400);
 }
-
-/* ==================== sfx (generated, layered over the music) ==================== */
-var AC=null, master=null, noiseBuf=null;
-function initAudio(){
-  if(AC) return;
-  var Ctx = window.AudioContext || window.webkitAudioContext;
-  if(!Ctx) return;
-  AC = new Ctx();
-  master = AC.createGain();
-  master.gain.value = 0.62;
-  var comp = AC.createDynamicsCompressor();
-  comp.threshold.value = -16; comp.knee.value = 22; comp.ratio.value = 3;
-  master.connect(comp); comp.connect(AC.destination);
-  var n = Math.floor(AC.sampleRate * 2);
-  noiseBuf = AC.createBuffer(1, n, AC.sampleRate);
-  var d = noiseBuf.getChannelData(0);
-  for(var i=0;i<n;i++) d[i] = Math.random()*2-1;
-  if(AC.state === 'suspended') AC.resume();
-}
-function ok(){ return AC && !musicMuted; }
-function sfxWhoosh(){
-  if(!ok()) return;
-  var t = AC.currentTime;
-  var s = AC.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
-  var f = AC.createBiquadFilter(); f.type='bandpass'; f.Q.value = 1.4;
-  f.frequency.setValueAtTime(280, t); f.frequency.exponentialRampToValueAtTime(1900, t+0.6);
-  var g = AC.createGain();
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(0.055, t+0.1);
-  g.gain.exponentialRampToValueAtTime(0.0001, t+0.66);
-  s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+0.72);
-}
-function sfxBurst(scale){
-  if(!ok()) return;
-  var t = AC.currentTime, k = scale || 1;
-  var o = AC.createOscillator(); o.type='sine';
-  o.frequency.setValueAtTime(120*k, t); o.frequency.exponentialRampToValueAtTime(42, t+0.36);
-  var og = AC.createGain();
-  og.gain.setValueAtTime(0.001, t);
-  og.gain.exponentialRampToValueAtTime(0.17*k, t+0.012);
-  og.gain.exponentialRampToValueAtTime(0.001, t+0.55);
-  o.connect(og); og.connect(master); o.start(t); o.stop(t+0.6);
-  var s = AC.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
-  var f = AC.createBiquadFilter(); f.type='lowpass';
-  f.frequency.setValueAtTime(3000, t); f.frequency.exponentialRampToValueAtTime(480, t+0.32);
-  var g = AC.createGain();
-  g.gain.setValueAtTime(0.10*k, t); g.gain.exponentialRampToValueAtTime(0.0006, t+0.46);
-  s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+0.5);
-  var n = 6 + Math.round(Math.random()*7);
-  for(var i=0;i<n;i++){
-    var ct = t + 0.1 + Math.random()*1.0;
-    var cs = AC.createBufferSource(); cs.buffer = noiseBuf; cs.loop = true;
-    var cf = AC.createBiquadFilter(); cf.type='highpass'; cf.frequency.value = 2200 + Math.random()*2800;
-    var cg = AC.createGain();
-    cg.gain.setValueAtTime(0.028 + Math.random()*0.03, ct);
-    cg.gain.exponentialRampToValueAtTime(0.0004, ct+0.06);
-    cs.connect(cf); cf.connect(cg); cg.connect(master); cs.start(ct); cs.stop(ct+0.09);
-  }
-}
-function sfxClick(){
-  if(!ok()) return;
-  var t = AC.currentTime;
-  var s = AC.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
-  var f = AC.createBiquadFilter(); f.type='bandpass'; f.Q.value = 8;
-  f.frequency.value = 1700 + Math.random()*1200;
-  var g = AC.createGain();
-  g.gain.setValueAtTime(0.022, t); g.gain.exponentialRampToValueAtTime(0.0003, t+0.028);
-  s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+0.045);
-}
+try{ bgm.preload = 'auto'; bgm.load(); }catch(e){}
+bgm.addEventListener('playing', function(){ musicUnlocked = true; });
+bgm.addEventListener('ended', function(){ try{ bgm.currentTime = 0; musicPlay(); }catch(e){} });
 
 /* ==================== canvas ==================== */
 var cv = document.getElementById('sky'), ctx = cv.getContext('2d');
@@ -366,7 +296,6 @@ function rocket(x, quiet){
   push({t:'r', x:x, y:H*0.99, px:x, py:H*0.99,
         vx:rnd(-0.32,0.32), vy:rnd(-8.4,-10.6),
         ty:rnd(H*0.05,H*0.40), c:'255,238,196', l:1, L:1, s:2.2, tr:0});
-  if(!quiet) sfxWhoosh();
 }
 /* falling curtain of glitter, like the reel's finale */
 function sideX(pad){
@@ -403,7 +332,6 @@ function update(dt){
         bloom(p.x, p.y, {count: 108, power: 5.4, flash: 92,
                          palette: Math.random() < 0.26 ? MULTI : GOLD});
         shake = Math.max(shake, 3.2);
-        sfxBurst(0.9);
         P.splice(i,1);
       }
       continue;
@@ -652,7 +580,6 @@ function finish(){
     bloom(W*0.17, H*0.28, {count: 96, power: 4.6, flash: 88, palette: SILVER});
     bloom(W*0.83, H*0.24, {count: 96, power: 4.6, flash: 88, palette: MULTI});
     shake = 7;
-    sfxBurst(1.15);
   }, 60);
   setTimeout(function(){ buildYear(); greet.classList.add('show'); }, 190);
   setTimeout(function(){ glitter(); }, 1500);
@@ -671,7 +598,6 @@ function tick(){
   }
   c.el.classList.add('on');
   c.el.parentNode.insertBefore(caret, c.el.nextSibling);
-  if(idx % 3 === 0) sfxClick();
   prog.style.width = Math.round((idx/chars.length)*100) + '%';
   var d = perChar * rnd(0.72, 1.32), next = chars[idx];
   if(!next) d = 170;
@@ -692,7 +618,6 @@ function skyBloom(st){
                flash: 60 + st*55, ring: big ? 10 : 0,
                palette: Math.random() < 0.18 ? MULTI : GOLD});
   shake = Math.max(shake, big ? 3.4 : 1.6);
-  if(big) sfxBurst(0.85);
 }
 function beatTick(ts){
   if(!started || !bgm || musicMuted) return;
@@ -722,13 +647,15 @@ function startShow(){
   started = true; startAt = Date.now();
   startEl.classList.add('hide');
   snd.classList.add('on');
-  try{ initAudio(); }catch(err){}
   try{ musicStart(); }catch(err){}
   setTimeout(function(){ rocket(rnd(W*0.30, W*0.70)); }, 120);
   setTimeout(tick, TYPE_START);
   setTimeout(autoFire, 2600);
 }
 document.addEventListener('pointerdown', function(){ startShow(); });
+['touchstart','touchend','click'].forEach(function(ev){
+  document.addEventListener(ev, function(){ if(started && !musicUnlocked) musicPlay(); }, {passive:true});
+});
 
 document.addEventListener('pointerdown', function(e){
   if(!started || Date.now() - startAt < 500) return;
@@ -737,19 +664,16 @@ document.addEventListener('pointerdown', function(e){
   var r = cv.getBoundingClientRect();
   if(y > r.bottom) return;
   bloom(x - r.left, y - r.top, {count: 74, power: 4.2, flash: 70});
-  sfxBurst(0.7);
   if(!finished && !typing) tick();
 }, {passive:true});
 
 snd.addEventListener('click', function(e){
   e.stopPropagation();
   musicMuted = !musicMuted;
-  if(AC && master){
-    master.gain.cancelScheduledValues(AC.currentTime);
-    master.gain.setValueAtTime(musicMuted ? 0.0001 : 0.62, AC.currentTime);
-  }
-  musicVolume(musicMuted ? 0 : MUSIC_LEVEL, 220);
+  try{ bgm.muted = musicMuted; }catch(err){}
+  if(!musicMuted && !musicUnlocked) musicPlay();
   snd.textContent = musicMuted ? '🔇' : '🔊';
+  snd.setAttribute('aria-label', musicMuted ? 'تشغيل الأغنية' : 'كتم الأغنية');
 });
 
 addEventListener('resize', function(){ if(finished) buildYear(); }, {passive:true});
