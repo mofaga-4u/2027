@@ -462,7 +462,8 @@ var idx = 0, typing = false, timer = null, finished = false;
 if(!reduce){
   curLine = linesEl[0];
   curLine.classList.add('on');
-  curLine.querySelector('.txt').appendChild(caret);
+  var t0 = curLine.querySelector('.txt');
+  t0.insertBefore(caret, t0.firstChild);
 }
 
 function finish(){
