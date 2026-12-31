@@ -26,9 +26,8 @@ body{
 }
 .sky-area{position:relative;flex:1 1 auto;min-height:42svh;overflow:hidden}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-#txt{position:absolute;left:0;top:0;display:block;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s ease}
 .horizon{position:absolute;left:0;right:0;bottom:0;height:38%;z-index:2;pointer-events:none}
-.horizon canvas{width:100%;height:100%;display:block}
+.horizon svg{width:100%;height:100%;display:block}
 .panel{position:relative;z-index:4;flex:0 0 auto;padding:0 9px calc(9px + env(safe-area-inset-bottom));
   background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,#000 22%)}
 </style>
@@ -163,8 +162,7 @@ body{
   <div class="sky-area" id="skyArea">
     <div class="stars" id="stars"></div>
     <canvas id="sky"></canvas>
-    <canvas id="txt" aria-hidden="true"></canvas>
-    <div class="horizon"><canvas id="city"></canvas></div>
+    <div class="horizon"><svg viewBox="0 0 400 132" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c987" stop-opacity=".10"/><stop offset="1" stop-color="#f0c987" stop-opacity="0"/></linearGradient></defs><g fill="#02040a"><rect x="-8" y="63" width="6" height="37"/><rect x="0" y="88" width="9" height="12"/><rect x="11" y="70" width="18" height="30"/><rect x="35" y="87" width="15" height="13"/><rect x="53" y="62" width="18" height="38"/><rect x="73" y="75" width="18" height="25"/><rect x="97" y="80" width="9" height="20"/><rect x="107" y="63" width="7" height="37"/><rect x="120" y="74" width="12" height="26"/><rect x="133" y="61" width="9" height="39"/><rect x="145" y="61" width="9" height="39"/><rect x="157" y="69" width="6" height="31"/><rect x="165" y="84" width="6" height="16"/><rect x="173" y="92" width="12" height="8"/><rect x="185" y="86" width="6" height="14"/><rect x="191" y="86" width="10" height="14"/><rect x="203" y="64" width="15" height="36"/><rect x="218" y="90" width="12" height="10"/><rect x="231" y="89" width="7" height="11"/><rect x="244" y="62" width="10" height="38"/><rect x="255" y="74" width="10" height="26"/><rect x="268" y="67" width="7" height="33"/><rect x="275" y="57" width="6" height="43"/><rect x="283" y="76" width="9" height="24"/><rect x="293" y="61" width="12" height="39"/><rect x="306" y="66" width="15" height="34"/><rect x="323" y="66" width="18" height="34"/><rect x="342" y="56" width="12" height="44"/><rect x="355" y="75" width="10" height="25"/><rect x="365" y="77" width="18" height="23"/><rect x="389" y="66" width="9" height="34"/><rect x="404" y="82" width="6" height="18"/><rect x="62" y="36" width="22" height="64"/><rect x="65" y="22" width="16" height="16"/><path d="M73.0 0 L83 22 L63 22 Z"/></g><g fill="#ffd9a0"><rect x="-6" y="66" width="1.1" height="1.6" opacity="0.62"/><rect x="-6" y="96" width="1.1" height="1.6" opacity="0.37"/><rect x="2" y="91" width="1.1" height="1.6" opacity="0.68"/><rect x="17" y="88" width="1.1" height="1.6" opacity="0.75"/><rect x="17" y="93" width="1.1" height="1.6" opacity="0.7"/><rect x="21" y="78" width="1.1" height="1.6" opacity="0.25"/><rect x="25" y="73" width="1.1" height="1.6" opacity="0.3"/><rect x="25" y="83" width="1.1" height="1.6" opacity="0.61"/><rect x="41" y="90" width="1.1" height="1.6" opacity="0.27"/><rect x="45" y="90" width="1.1" height="1.6" opacity="0.18"/><rect x="55" y="80" width="1.1" height="1.6" opacity="0.5"/><rect x="55" y="85" width="1.1" height="1.6" opacity="0.2"/><rect x="55" y="95" width="1.1" height="1.6" opacity="0.61"/><rect x="59" y="70" width="1.1" height="1.6" opacity="0.42"/><rect x="59" y="80" width="1.1" height="1.6" opacity="0.71"/><rect x="59" y="85" width="1.1" height="1.6" opacity="0.47"/><rect x="63" y="90" width="1.1" height="1.6" opacity="0.56"/><rect x="75" y="78" width="1.1" height="1.6" opacity="0.25"/><rect x="75" y="83" width="1.1" height="1.6" opacity="0.46"/><rect x="75" y="88" width="1.1" height="1.6" opacity="0.21"/><rect x="79" y="78" width="1.1" height="1.6" opacity="0.63"/><rect x="79" y="83" width="1.1" height="1.6" opacity="0.56"/><rect x="79" y="88" width="1.1" height="1.6" opacity="0.45"/><rect x="87" y="88" width="1.1" height="1.6" opacity="0.31"/><rect x="87" y="93" width="1.1" height="1.6" opacity="0.29"/><rect x="99" y="83" width="1.1" height="1.6" opacity="0.37"/><rect x="99" y="88" width="1.1" height="1.6" opacity="0.31"/><rect x="99" y="93" width="1.1" height="1.6" opacity="0.4"/><rect x="103" y="83" width="1.1" height="1.6" opacity="0.5"/><rect x="103" y="88" width="1.1" height="1.6" opacity="0.66"/><rect x="103" y="93" width="1.1" height="1.6" opacity="0.23"/><rect x="109" y="76" width="1.1" height="1.6" opacity="0.65"/><rect x="109" y="86" width="1.1" height="1.6" opacity="0.53"/><rect x="109" y="91" width="1.1" height="1.6" opacity="0.83"/><rect x="122" y="87" width="1.1" height="1.6" opacity="0.31"/><rect x="122" y="97" width="1.1" height="1.6" opacity="0.57"/><rect x="126" y="77" width="1.1" height="1.6" opacity="0.35"/><rect x="126" y="97" width="1.1" height="1.6" opacity="0.62"/><rect x="130" y="77" width="1.1" height="1.6" opacity="0.29"/><rect x="130" y="97" width="1.1" height="1.6" opacity="0.79"/><rect x="135" y="64" width="1.1" height="1.6" opacity="0.5"/><rect x="135" y="74" width="1.1" height="1.6" opacity="0.61"/><rect x="139" y="69" width="1.1" height="1.6" opacity="0.35"/><rect x="147" y="79" width="1.1" height="1.6" opacity="0.24"/><rect x="147" y="84" width="1.1" height="1.6" opacity="0.26"/><rect x="147" y="94" width="1.1" height="1.6" opacity="0.53"/><rect x="151" y="89" width="1.1" height="1.6" opacity="0.58"/><rect x="187" y="94" width="1.1" height="1.6" opacity="0.53"/><rect x="193" y="94" width="1.1" height="1.6" opacity="0.52"/><rect x="205" y="72" width="1.1" height="1.6" opacity="0.5"/><rect x="205" y="82" width="1.1" height="1.6" opacity="0.3"/><rect x="209" y="67" width="1.1" height="1.6" opacity="0.2"/><rect x="220" y="93" width="1.1" height="1.6" opacity="0.61"/><rect x="246" y="85" width="1.1" height="1.6" opacity="0.51"/><rect x="246" y="95" width="1.1" height="1.6" opacity="0.2"/><rect x="250" y="65" width="1.1" height="1.6" opacity="0.44"/><rect x="257" y="82" width="1.1" height="1.6" opacity="0.43"/><rect x="257" y="87" width="1.1" height="1.6" opacity="0.37"/><rect x="257" y="92" width="1.1" height="1.6" opacity="0.46"/><rect x="261" y="82" width="1.1" height="1.6" opacity="0.85"/><rect x="261" y="92" width="1.1" height="1.6" opacity="0.68"/><rect x="270" y="75" width="1.1" height="1.6" opacity="0.37"/><rect x="270" y="80" width="1.1" height="1.6" opacity="0.41"/><rect x="270" y="90" width="1.1" height="1.6" opacity="0.32"/><rect x="270" y="95" width="1.1" height="1.6" opacity="0.65"/><rect x="277" y="60" width="1.1" height="1.6" opacity="0.47"/><rect x="277" y="65" width="1.1" height="1.6" opacity="0.4"/><rect x="277" y="95" width="1.1" height="1.6" opacity="0.79"/><rect x="289" y="84" width="1.1" height="1.6" opacity="0.44"/><rect x="295" y="69" width="1.1" height="1.6" opacity="0.83"/><rect x="295" y="79" width="1.1" height="1.6" opacity="0.24"/><rect x="295" y="84" width="1.1" height="1.6" opacity="0.31"/><rect x="299" y="69" width="1.1" height="1.6" opacity="0.47"/><rect x="299" y="89" width="1.1" height="1.6" opacity="0.25"/><rect x="303" y="64" width="1.1" height="1.6" opacity="0.5"/><rect x="303" y="94" width="1.1" height="1.6" opacity="0.8"/><rect x="312" y="74" width="1.1" height="1.6" opacity="0.63"/><rect x="312" y="84" width="1.1" height="1.6" opacity="0.67"/><rect x="312" y="94" width="1.1" height="1.6" opacity="0.41"/><rect x="316" y="74" width="1.1" height="1.6" opacity="0.53"/><rect x="316" y="84" width="1.1" height="1.6" opacity="0.66"/><rect x="325" y="94" width="1.1" height="1.6" opacity="0.21"/><rect x="329" y="89" width="1.1" height="1.6" opacity="0.28"/><rect x="333" y="74" width="1.1" height="1.6" opacity="0.66"/><rect x="333" y="89" width="1.1" height="1.6" opacity="0.32"/><rect x="337" y="69" width="1.1" height="1.6" opacity="0.78"/><rect x="344" y="69" width="1.1" height="1.6" opacity="0.42"/><rect x="344" y="74" width="1.1" height="1.6" opacity="0.77"/><rect x="344" y="89" width="1.1" height="1.6" opacity="0.33"/><rect x="348" y="59" width="1.1" height="1.6" opacity="0.44"/><rect x="348" y="64" width="1.1" height="1.6" opacity="0.6"/><rect x="348" y="69" width="1.1" height="1.6" opacity="0.32"/><rect x="348" y="79" width="1.1" height="1.6" opacity="0.64"/><rect x="348" y="84" width="1.1" height="1.6" opacity="0.69"/><rect x="348" y="94" width="1.1" height="1.6" opacity="0.44"/><rect x="352" y="59" width="1.1" height="1.6" opacity="0.62"/><rect x="352" y="79" width="1.1" height="1.6" opacity="0.57"/><rect x="352" y="89" width="1.1" height="1.6" opacity="0.82"/><rect x="357" y="78" width="1.1" height="1.6" opacity="0.75"/><rect x="357" y="88" width="1.1" height="1.6" opacity="0.82"/><rect x="357" y="93" width="1.1" height="1.6" opacity="0.47"/><rect x="361" y="83" width="1.1" height="1.6" opacity="0.67"/><rect x="361" y="88" width="1.1" height="1.6" opacity="0.55"/><rect x="367" y="90" width="1.1" height="1.6" opacity="0.42"/><rect x="367" y="95" width="1.1" height="1.6" opacity="0.48"/><rect x="371" y="80" width="1.1" height="1.6" opacity="0.83"/><rect x="371" y="85" width="1.1" height="1.6" opacity="0.41"/><rect x="375" y="80" width="1.1" height="1.6" opacity="0.28"/><rect x="375" y="85" width="1.1" height="1.6" opacity="0.48"/><rect x="375" y="90" width="1.1" height="1.6" opacity="0.52"/><rect x="379" y="80" width="1.1" height="1.6" opacity="0.31"/><rect x="391" y="74" width="1.1" height="1.6" opacity="0.55"/><rect x="391" y="89" width="1.1" height="1.6" opacity="0.37"/><rect x="395" y="79" width="1.1" height="1.6" opacity="0.45"/><rect x="395" y="89" width="1.1" height="1.6" opacity="0.85"/><rect x="406" y="90" width="1.1" height="1.6" opacity="0.66"/><rect x="406" y="95" width="1.1" height="1.6" opacity="0.2"/><rect x="66" y="41" width="1.2" height="1.8" opacity="0.55"/><rect x="66" y="47" width="1.2" height="1.8" opacity="0.39"/><rect x="66" y="77" width="1.2" height="1.8" opacity="0.31"/><rect x="66" y="89" width="1.2" height="1.8" opacity="0.79"/><rect x="70" y="41" width="1.2" height="1.8" opacity="0.21"/><rect x="70" y="47" width="1.2" height="1.8" opacity="0.48"/><rect x="70" y="59" width="1.2" height="1.8" opacity="0.21"/><rect x="70" y="65" width="1.2" height="1.8" opacity="0.37"/><rect x="70" y="71" width="1.2" height="1.8" opacity="0.45"/><rect x="70" y="77" width="1.2" height="1.8" opacity="0.52"/><rect x="70" y="83" width="1.2" height="1.8" opacity="0.53"/><rect x="74" y="47" width="1.2" height="1.8" opacity="0.77"/><rect x="74" y="59" width="1.2" height="1.8" opacity="0.84"/><rect x="74" y="65" width="1.2" height="1.8" opacity="0.28"/><rect x="74" y="77" width="1.2" height="1.8" opacity="0.46"/><rect x="74" y="83" width="1.2" height="1.8" opacity="0.28"/><rect x="78" y="41" width="1.2" height="1.8" opacity="0.83"/><rect x="78" y="47" width="1.2" height="1.8" opacity="0.28"/><rect x="78" y="53" width="1.2" height="1.8" opacity="0.32"/><rect x="78" y="65" width="1.2" height="1.8" opacity="0.23"/><rect x="78" y="71" width="1.2" height="1.8" opacity="0.77"/><rect x="78" y="77" width="1.2" height="1.8" opacity="0.5"/><rect x="78" y="89" width="1.2" height="1.8" opacity="0.34"/><rect x="78" y="95" width="1.2" height="1.8" opacity="0.69"/><rect x="82" y="47" width="1.2" height="1.8" opacity="0.39"/><rect x="82" y="53" width="1.2" height="1.8" opacity="0.57"/><rect x="82" y="59" width="1.2" height="1.8" opacity="0.67"/><rect x="82" y="71" width="1.2" height="1.8" opacity="0.72"/><rect x="82" y="95" width="1.2" height="1.8" opacity="0.41"/></g><circle cx="73.0" cy="53" r="6.4" fill="none" stroke="#f0c987" stroke-width="1.1" opacity=".85"/><circle cx="73.0" cy="53" r="4.2" fill="#f7d79b" opacity=".18"/><line x1="73.0" y1="53" x2="73.0" y2="48.8" stroke="#ffe6b8" stroke-width="1" opacity=".95"/><line x1="73.0" y1="53" x2="76.0" y2="54.4" stroke="#ffe6b8" stroke-width="1" opacity=".95"/><circle cx="73.0" cy="0" r="1.4" fill="#ffd9a0" opacity=".9"/><rect x="0" y="100" width="400" height="32" fill="#02040a"/><rect x="0" y="100" width="400" height="1" fill="#f0c987" opacity=".18"/><rect x="0" y="101" width="400" height="10" fill="url(#glow)"/><g fill="#ffd9a0"></g></svg></div>
     <div class="greet" id="greet">
       <div class="g1">كل سنة وانتي طيبة</div>
       <div class="g2">يا رانيا</div>
@@ -232,16 +230,14 @@ function size(){
   var r = cv.getBoundingClientRect();
   W = Math.round(r.width) || cv.clientWidth || 320;
   H = Math.round(r.height) || cv.clientHeight || 320;
-  var sc = dpr*(LOWSCALE || 1);
-  cv.width = Math.round(W*sc); cv.height = Math.round(H*sc);
-  ctx.setTransform(sc,0,0,sc,0,0);
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 size();
 buildWater();
-buildCity();
 function relayout(){
   var oldH = H, oldW = W;
-  size(); buildWater(); buildCity();
+  size(); buildWater();
   if((oldH !== H || oldW !== W) && TEXT_READY){ TEXT_READY = false; TDbaked = null; buildText(); }
 }
 addEventListener('resize', relayout, {passive:true});
@@ -249,15 +245,8 @@ addEventListener('load', relayout);
 setTimeout(relayout, 50); setTimeout(relayout, 350); setTimeout(relayout, 900);
 
 var P = [], MAX = 1300, shake = 0;
-var LOW = false, slowFrames = 0, lastFrameMs = 16, LOWSCALE = 1;
-function perfState(){ return {low:LOW, ms:+lastFrameMs.toFixed(1)}; }
-function goLow(){
-  if(LOW) return;
-  LOW = true; MAX = 200;
-  LOWSCALE = 0.78; size();      /* the lettering is on its own 2x layer, so only the particles soften */
-  buildWater();
-}
-try{ window.__perf = function(){ return {low:LOW, ms:+lastFrameMs.toFixed(1), cv:cv.width+'x'+cv.height}; }; }catch(e){}
+var LOW = false, slowFrames = 0, lastFrameMs = 16;
+function goLow(){ if(LOW) return; LOW = true; MAX = 420; buildWater(); }
 var GOLD = ['255,214,122','255,233,176','247,185,85','255,246,222','255,255,255'];
 var MULTI = ['255,120,120','140,220,255','160,255,170','255,200,120','220,160,255','255,255,255'];
 var SILVER = ['255,255,255','228,240,255','198,222,255','255,250,236'];
@@ -355,7 +344,7 @@ function sideX(pad){
 }
 function glitter(){
   if(reduce) return;
-  var n = LOW ? 10 : 46;
+  var n = LOW ? 22 : 46;
   for(var i=0;i<n;i++){
     var lg = rnd(140,215);
     push({t:'g', x:sideX(0.02), y:rnd(-H*0.30, H*0.02),
@@ -381,9 +370,9 @@ function update(dt){
       if(p.tr > 1.6){ p.tr = 0; spark(p.x, p.y, rnd(-0.4,0.4), rnd(0.4,1.2), '255,214,150', rnd(12,24), rnd(0.7,1.4)); }
       if((finished || BAKED) && p.ty > H*0.44){ p.ty = rnd(H*0.56, H*0.645); }
       if(p.y <= p.ty || p.vy > -0.9){
-        bloom(p.x, p.y, (finished || BAKED) ? {count: LOW ? 14 : 34, power: 2.3, flash: 18, ring: 0,
+        bloom(p.x, p.y, (finished || BAKED) ? {count: LOW ? 20 : 34, power: 2.3, flash: 18, ring: 0,
                          palette: Math.random() < 0.5 ? MULTI : GOLD, life: 0.75, gravity: 0.05}
-                       : {count: LOW ? 46 : 108, power: 5.4, flash: 92,
+                       : {count: LOW ? 70 : 108, power: 5.4, flash: 92,
                          palette: Math.random() < 0.26 ? MULTI : GOLD});
         shake = Math.max(shake, 3.2);
         P.splice(i,1);
@@ -404,14 +393,10 @@ function update(dt){
   }
 }
 
-var fadeTick = 0;
 function draw(){
-  fadeTick++;
-  if(!LOW || (fadeTick & 1)){
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = LOW ? 'rgba(0,0,0,0.23)' : 'rgba(0,0,0,0.115)';
-    ctx.fillRect(0,0,W,H);
-  }
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = 'rgba(0,0,0,0.115)';
+  ctx.fillRect(0,0,W,H);
 
   ctx.globalCompositeOperation = 'lighter';
   ctx.lineCap = 'round';
@@ -476,8 +461,8 @@ function loop(ts){
   last = ts; now = ts;
   if(raw < 400){
     lastFrameMs = lastFrameMs*0.9 + raw*0.1;
-    if(!LOW && lastFrameMs > 27 && ts > 800) slowFrames++; else if(!LOW) slowFrames = Math.max(0, slowFrames-1);
-    if(slowFrames > 6) goLow();
+    if(!LOW && lastFrameMs > 27 && ts > 2500) slowFrames++; else if(!LOW) slowFrames = Math.max(0, slowFrames-1);
+    if(slowFrames > 12) goLow();
   }
   update(dt); draw(); drawWater(ts); textTick(ts); beatTick(ts);
 }
@@ -486,7 +471,7 @@ document.addEventListener('visibilitychange', function(){
   running = !document.hidden; if(running) last = 0;
 });
 /* ==================== particle text: "Happy New Year" + "2027" ==================== */
-var TD = [], TDbaked = null, dustP = [], HALO = [], TEXT_READY = false;
+var TD = [], TDbaked = null, TD2 = null, dustP = [], HALO = [], TEXT_READY = false;
 var GRP = {hny: 1e15, year: 1e15};
 var P_SILVER = ['255,255,255','238,245,255','216,232,255','255,252,240','248,252,255'];
 var P_GOLD   = ['255,214,122','255,238,182','240,176,84','255,250,228','255,252,240'];
@@ -494,8 +479,8 @@ var P_GOLD   = ['255,214,122','255,238,182','240,176,84','255,250,228','255,252,
 function textBoxes(){
   var sh = H < 640;                     /* short phones: leave room for the greeting and the city */
   return {
-    hny:  {cx: W*0.49, cy: H*(sh?0.115:0.145), w: W*0.855, maxH: H*(sh?0.128:0.160)},
-    year: {cx: W*0.50, cy: H*(sh?0.315:0.365), w: W*0.915, maxH: H*(sh?0.265:0.340)}
+    hny:  {cx: W*0.50, cy: H*(sh?0.115:0.145), w: W*0.935, maxH: H*(sh?0.135:0.170)},
+    year: {cx: W*0.50, cy: H*(sh?0.315:0.365), w: W*0.955, maxH: H*(sh?0.265:0.340)}
   };
 }
 function sampleLine(text, family, weight, box, targetCount, palette, rMin, rMax, grp){
@@ -516,7 +501,7 @@ function sampleLine(text, family, weight, box, targetCount, palette, rMin, rMax,
   o.fillText(text, off.width/2, off.height*0.52);
   if(grp === 'hny'){
     o.lineJoin = 'round'; o.lineCap = 'round';
-    o.strokeStyle = '#fff'; o.lineWidth = fs*0.055;
+    o.strokeStyle = '#fff'; o.lineWidth = fs*0.085;
     o.strokeText(text, off.width/2, off.height*0.52);
   }
   var d = o.getImageData(0,0,off.width,off.height).data;
@@ -555,11 +540,10 @@ function sampleLine(text, family, weight, box, targetCount, palette, rMin, rMax,
 }
 function buildText(){
   if(TEXT_READY) return;
-  TD = []; TDbaked = null; dustP = []; HALO = [];
-  var tc = document.getElementById('txt'); if(tc){ tc.style.opacity = '0'; var tg = tc.getContext('2d'); tg.clearRect(0,0,tc.width,tc.height); }
+  TD = []; TDbaked = null; TD2 = null; dustP = []; HALO = [];
   var b = textBoxes();
-  sampleLine('Happy New Year', '"Script2027", "Kaushan Script", cursive', '400', b.hny, 3600, P_SILVER, 0.38, 0.66, 'hny');
-  sampleLine('2027', '"Serif2027", "Playfair Display", Georgia, serif', '900', b.year, 3800, P_GOLD, 0.44, 0.74, 'year');
+  sampleLine('Happy New Year', '"Script2027", "Kaushan Script", cursive', '400', b.hny, 3600, P_SILVER, 0.62, 1.00, 'hny');
+  sampleLine('2027', '"Serif2027", "Playfair Display", Georgia, serif', '900', b.year, 3600, P_GOLD, 0.55, 0.95, 'year');
   TEXT_READY = true;
   GRP.hny = 1e15; GRP.year = 1e15;
   var maxY = 0;
@@ -594,64 +578,79 @@ function startText(grp){
 var BAKED = false;
 function bakeText(){
   BAKED = true;
-  var c = document.getElementById('txt');
-  if(!c) return;
-  var bakeH = Math.min(H, Math.round(H*0.62));
-  var bs = 2;
-  c.width = Math.round(W*bs); c.height = Math.round(bakeH*bs);
-  c.style.width = W + 'px'; c.style.height = bakeH + 'px';
+  var bakeH = Math.min(H, Math.round(H*0.62));      /* the lettering never reaches past 62% of the sky */
+  /* ---- the year: exactly as before ---- */
+  var c = document.createElement('canvas');
+  c.width = Math.round(W*dpr); c.height = Math.round(bakeH*dpr);
   var g = c.getContext('2d');
-  g.setTransform(bs,0,0,bs,0,0);
-  g.clearRect(0,0,W,bakeH);
-  /* the soft halo, once */
+  g.setTransform(dpr,0,0,dpr,0,0);
   g.globalCompositeOperation = 'lighter';
   for(var h=0;h<HALO.length;h++){
     var H2 = HALO[h];
-    if(!LOW){
-      g.save(); g.globalAlpha = 0.15;
-      try{ g.filter = 'blur(3px)'; }catch(e){}
-      g.drawImage(H2.c, H2.ox, H2.oy); g.restore();
-      g.save(); g.globalAlpha = 0.07;
-      try{ g.filter = 'blur(8px)'; }catch(e){}
-      g.drawImage(H2.c, H2.ox, H2.oy); g.restore();
-    }
+    if(H2.grp === 'hny') continue;
+    g.save(); g.globalAlpha = 0.42;
+    try{ g.filter = 'blur(6px)'; }catch(e){}
+    g.drawImage(H2.c, H2.ox, H2.oy); g.restore();
+    g.save(); g.globalAlpha = 0.20;
+    try{ g.filter = 'blur(16px)'; }catch(e){}
+    g.drawImage(H2.c, H2.ox, H2.oy); g.restore();
     g.save(); g.globalAlpha = 0.10;
+    try{ g.filter = 'blur(30px)'; }catch(e){}
     g.drawImage(H2.c, H2.ox, H2.oy); g.restore();
   }
   g.globalCompositeOperation = 'source-over';
-  /* the dots, a slice per frame so the bake never stalls the animation */
-  var i = 0, step = 900;
-  function slice(){
-    var end = Math.min(TD.length, i + step);
-    for(; i<end; i++){
-      var p = TD[i];
-      g.globalAlpha = 1;
-      g.fillStyle = 'rgb('+p.c+')';
-      g.fillRect(p.tx - p.s, p.ty - p.s, p.s*2, p.s*2);
-      if(p.dth > 0.985){
-        g.globalAlpha = 0.12;
-        g.drawImage(glowSprite(p.c), p.tx - p.s*4, p.ty - p.s*4, p.s*8, p.s*8);
-      }
-    }
-    if(i < TD.length){ requestAnimationFrame(slice); return; }
-    TDbaked = c;
-    c.style.opacity = '1';
-    var maxY2 = 0;
-    for(var q=0;q<TD.length;q++){ if(TD[q].g === 'year' && TD[q].ty > maxY2) maxY2 = TD[q].ty; }
-    var gEl2 = document.getElementById('greet');
-    if(gEl2 && maxY2 > 0){
-      var t2 = maxY2 + Math.max(6, H*0.012);
-      var skyTop2 = H*0.66, avail2 = skyTop2 - t2 - 6;
-      gEl2.style.top = t2 + 'px';
-      var gh2 = gEl2.offsetHeight || 0;
-      if(gh2 > avail2 && avail2 > 24){ gEl2.style.transformOrigin = 'top center'; gEl2.style.transform = 'scale(' + (avail2/gh2).toFixed(3) + ')'; }
-      else gEl2.style.transform = '';
+  for(var i=0;i<TD.length;i++){
+    var p = TD[i];
+    if(p.g === 'hny') continue;
+    g.globalAlpha = 1;
+    g.fillStyle = 'rgb('+p.c+')';
+    g.fillRect(p.tx - p.s, p.ty - p.s, p.s*2, p.s*2);
+    if(p.dth > 0.96){
+      g.globalAlpha = 0.30;
+      g.drawImage(glowSprite(p.c), p.tx - p.s*4, p.ty - p.s*4, p.s*8, p.s*8);
     }
   }
-  requestAnimationFrame(slice);
+  TDbaked = c;
+
+  /* ---- the greeting line: baked at 2x so the letterforms stay apart.
+     The same glow alphas are kept, so it is exactly as bright, but the blur
+     radii land on half the CSS distance, so the glow no longer bleeds into
+     the gaps between letters. ---- */
+  var c2 = document.createElement('canvas');
+  var bs2 = dpr*2;
+  c2.width = Math.round(W*bs2); c2.height = Math.round(bakeH*bs2);
+  var g2 = c2.getContext('2d');
+  g2.setTransform(bs2,0,0,bs2,0,0);
+  g2.globalCompositeOperation = 'lighter';
+  for(var h2=0;h2<HALO.length;h2++){
+    var H3 = HALO[h2];
+    if(H3.grp !== 'hny') continue;
+    g2.save(); g2.globalAlpha = 0.42;
+    try{ g2.filter = 'blur(6px)'; }catch(e){}
+    g2.drawImage(H3.c, H3.ox, H3.oy); g2.restore();
+    g2.save(); g2.globalAlpha = 0.26;
+    try{ g2.filter = 'blur(16px)'; }catch(e){}
+    g2.drawImage(H3.c, H3.ox, H3.oy); g2.restore();
+    g2.save(); g2.globalAlpha = 0.15;
+    try{ g2.filter = 'blur(30px)'; }catch(e){}
+    g2.drawImage(H3.c, H3.ox, H3.oy); g2.restore();
+  }
+  g2.globalCompositeOperation = 'source-over';
+  for(var j=0;j<TD.length;j++){
+    var q = TD[j];
+    if(q.g !== 'hny') continue;
+    g2.globalAlpha = 1;
+    g2.fillStyle = 'rgb('+q.c+')';
+    g2.fillRect(q.tx - q.s, q.ty - q.s, q.s*2, q.s*2);
+    if(q.dth > 0.96){
+      g2.globalAlpha = 0.30;
+      g2.drawImage(glowSprite(q.c), q.tx - q.s*4, q.ty - q.s*4, q.s*8, q.s*8);
+    }
+  }
+  TD2 = c2;
 }
 function spawnDust(x,y,c,spd){
-  if(dustP.length > (LOW ? 50 : 420)) return;
+  if(dustP.length > (LOW ? 90 : 420)) return;
   dustP.push({x:x, y:y, vx:rnd(-0.22,0.22), vy:rnd(-0.1,0.35)+(spd||0)*0.1,
               l:rnd(50,120), L:120, s:rnd(0.55,1.25), c:c});
 }
@@ -659,7 +658,11 @@ function textTick(ts){
   if(!TEXT_READY) return;
   ctx.globalCompositeOperation = 'source-over';
   if(TDbaked){
-    if(dustP.length < (LOW ? 50 : 420) && Math.random() < (LOW ? 0.15 : 0.55)){
+    ctx.globalAlpha = 1;
+    ctx.drawImage(TDbaked, 0, 0, W, Math.min(H, Math.round(H*0.62)));
+    if(TD2) ctx.drawImage(TD2, 0, 0, W, Math.min(H, Math.round(H*0.62)));
+    ctx.globalAlpha = 1;
+    if(dustP.length < (LOW ? 90 : 420) && Math.random() < (LOW ? 0.22 : 0.55)){
       var p2 = TD[(Math.random()*TD.length)|0];
       if(p2) spawnDust(p2.tx, p2.ty, p2.c, 0.4);
     }
@@ -708,118 +711,32 @@ function textTick(ts){
   ctx.globalCompositeOperation = 'source-over';
 }
 
-/* ==================== the city: drawn once into its own layer ==================== */
-function seeded(seed){ var x = seed|0; return function(){ x = (x*1664525 + 1013904223) & 0x7fffffff; return x/0x7fffffff; }; }
-function buildCity(){
-  var el = document.getElementById('city');
-  if(!el) return;
-  var r = el.getBoundingClientRect();
-  var cw = Math.max(80, Math.round(r.width)), ch = Math.max(40, Math.round(r.height));
-  var cs = 1;
-  el.width = Math.round(cw*cs); el.height = Math.round(ch*cs);
-  var g = el.getContext('2d');
-  g.setTransform(cs,0,0,cs,0,0);
-  g.clearRect(0,0,cw,ch);
-  var rand = seeded(20270101);
-
-  function layer(baseY, hMin, hMax, wMin, wMax, fill, alpha, winA, winStep){
-    var x = -10;
-    while(x < cw + 10){
-      var bw = wMin + rand()*(wMax-wMin);
-      var bh = hMin + rand()*(hMax-hMin);
-      var top = baseY - bh;
-      g.globalAlpha = alpha;
-      g.fillStyle = fill;
-      g.fillRect(x, top, bw, bh + (ch - baseY));
-      if(rand() < 0.35) g.fillRect(x + bw*0.45, top - 4 - rand()*7, Math.max(1.2, bw*0.08), 10);
-      var cols = Math.max(1, Math.floor((bw - 3) / winStep));
-      var rows = Math.max(1, Math.floor((bh - 6) / (winStep*1.5)));
-      for(var cx=0; cx<cols; cx++){
-        for(var ry=0; ry<rows; ry++){
-          if(rand() > 0.30) continue;
-          var warm = rand() < 0.62;
-          g.globalAlpha = winA * (0.35 + rand()*0.65);
-          g.fillStyle = warm ? '#ffd79a' : '#cfe4ff';
-          g.fillRect(x + 2 + cx*winStep + rand()*0.5, top + 4 + ry*winStep*1.5 + rand()*0.4,
-                     1 + rand()*0.9, 1.1 + rand()*1.0);
-        }
-      }
-      x += bw + (rand()*4 - 1);
-    }
-    g.globalAlpha = 1;
-  }
-
-  var hz = g.createLinearGradient(0, ch*0.30, 0, ch);
-  hz.addColorStop(0, 'rgba(70,100,150,0)');
-  hz.addColorStop(0.65, 'rgba(86,116,168,0.14)');
-  hz.addColorStop(1, 'rgba(110,140,190,0.05)');
-  g.fillStyle = hz; g.fillRect(0, ch*0.30, cw, ch*0.70);
-  layer(ch*0.96, ch*0.22, ch*0.52, 9, 22, '#0a1526', 1, 0.85, 3.2);
-  layer(ch*0.985, ch*0.16, ch*0.40, 7, 16, '#04070d', 1, 0.55, 4.0);
-
-  var tx = cw*0.19, tw = Math.max(12, cw*0.055), th = ch*0.62;
-  var tTop = ch*0.98 - th;
-  g.globalAlpha = 1; g.fillStyle = '#080e19';
-  g.fillRect(tx, tTop + th*0.18, tw, th);
-  g.beginPath();
-  g.moveTo(tx + tw*0.5, tTop - ch*0.10);
-  g.lineTo(tx + tw*1.02, tTop + th*0.20);
-  g.lineTo(tx - tw*0.02, tTop + th*0.20);
-  g.closePath(); g.fill();
-  g.fillRect(tx - tw*0.14, tTop + th*0.30, tw*1.28, th*0.10);
-  var fx = tx + tw*0.5, fy = tTop + th*0.44, fr = Math.max(3.2, tw*0.36);
-  g.globalAlpha = 0.20; g.fillStyle = '#ffe9c2';
-  g.beginPath(); g.arc(fx, fy, fr*1.35, 0, 6.2832); g.fill();
-  g.globalAlpha = 0.95; g.strokeStyle = '#f6d9a4'; g.lineWidth = 1.2;
-  g.beginPath(); g.arc(fx, fy, fr, 0, 6.2832); g.stroke();
-  g.globalAlpha = 0.18; g.fillStyle = '#ffe9c2';
-  g.beginPath(); g.arc(fx, fy, fr*0.9, 0, 6.2832); g.fill();
-  g.globalAlpha = 0.95; g.strokeStyle = '#fff1d2'; g.lineWidth = 1.1;
-  g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx, fy - fr*0.62); g.stroke();
-  g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx + fr*0.45, fy + fr*0.28); g.stroke();
-  for(var i=0;i<7;i++){
-    g.globalAlpha = 0.35 + rand()*0.4;
-    g.fillStyle = '#ffd79a';
-    g.fillRect(tx + tw*0.28, tTop + th*0.55 + i*th*0.055, 1.6, 1.6);
-  }
-  g.globalAlpha = 1;
-
-
-  g.fillStyle = '#02040a';
-  g.fillRect(0, ch*0.965, cw, ch*0.035);
-  g.fillStyle = 'rgba(240,201,135,0.18)';
-  g.fillRect(0, ch*0.963, cw, 1);
-}
-
 /* ==================== water reflection ==================== */
 var WATER = [];
 var WL_GRAD = null;
 function buildWater(){
   WATER = [];
-  var top = H*0.884, band = H - top;
-  var n = LOW ? 20 : 62;
-  var rand = seeded(4242);
-  for(var i=0;i<n;i++){
-    var x = rand()*W;
-    var y = top + rand()*band*0.5;
-    var len = 4 + rand()*13;
-    var warm = rand() < 0.6;
-    WATER.push({x:x, y:y, len:len, w: 0.8 + rand()*0.9,
-                a: 0.06 + rand()*0.16, ph: rand()*6.283, sp: 0.5 + rand()*1.3,
-                col: warm ? '255,205,140' : '190,215,255'});
-  }
-  for(var j=0;j<(LOW?22:40);j++){
-    WATER.push({x: rand()*W, y: top - 1 + rand()*3, len: 1.5 + rand()*3, w: 0.9 + rand()*1.1,
-                a: 0.28 + rand()*0.35, ph: rand()*6.283, sp: 0.7 + rand()*1.5,
-                col: rand() < 0.5 ? '255,225,175' : '215,235,255'});
+  var top = H*0.884, rows = LOW ? 4 : 7, band = H - top;   /* the open band between the shoreline and the code panel */
+  for(var r=0;r<rows;r++){
+    var y = top + band*(r/(rows-1)) + rnd(-1.6,1.6);
+    var step = (LOW ? 17 : 13.5) - r*0.9;
+    var n = Math.max(6, Math.round(W/step));
+    for(var i=0;i<n;i++){
+      var near = Math.random() < 0.30;
+      if(Math.random() < 0.18) continue;          /* broken rows, not a grid */
+      WATER.push({x: i*step + rnd(-4.0,4.0), y: y,
+                  b: rnd(0.20,0.62)*(1 - r/(rows*2.2))*(near?1.3:1),
+                  ph: Math.random()*6.283, sp: rnd(0.5,1.4), s: rnd(0.8,1.9),
+                  warm: Math.random() < 0.5, col: null});
+    }
   }
 }
-
 var waterFrame = 0;
 function drawWater(ts){
   waterFrame++;
-  if(LOW && (waterFrame & 1)) return;
+  if(LOW && (waterFrame & 1)) return;            /* half rate on slow devices */
   ctx.globalCompositeOperation = 'lighter';
+  /* lit waterline just under the city */
   var wl = H*0.884;
   if(!WL_GRAD){
     WL_GRAD = ctx.createLinearGradient(0, wl - H*0.02, 0, wl + H*0.02);
@@ -832,10 +749,11 @@ function drawWater(ts){
   ctx.fillRect(0, wl - H*0.02, W, H*0.04);
   for(var i=0;i<WATER.length;i++){
     var w = WATER[i];
-    var sh = 0.62 + 0.38*Math.abs(Math.sin(ts/900*w.sp + w.ph));
-    ctx.globalAlpha = Math.min(0.6, w.a*sh);
+    var a = Math.min(0.95, w.b*(0.62 + 0.38*Math.abs(Math.sin(ts/900*w.sp + w.ph))));
+    if(!w.col) w.col = w.warm ? '255,214,150' : '198,222,255';
     ctx.fillStyle = 'rgb('+w.col+')';
-    ctx.fillRect(w.x, w.y + Math.sin(ts/800*w.sp + w.ph)*1.1, w.w, w.len);
+    ctx.globalAlpha = a;
+    ctx.fillRect(w.x, w.y + Math.sin(ts/800*w.sp + w.ph)*0.9, w.s, w.s*0.75);
   }
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
@@ -1005,8 +923,6 @@ function autoFire(){
 function startShow(){
   if(started) return;
   started = true; startAt = Date.now();
-  relayout();                       /* the panel is fully laid out by now: lock the sky size */
-  if(!TEXT_READY){ TEXT_READY = false; buildText(); }
   startEl.classList.add('hide');
   snd.classList.add('on');
   try{ musicStart(); }catch(err){}
