@@ -226,7 +226,7 @@ bgm.addEventListener('ended', function(){ try{ bgm.currentTime = 0; musicPlay();
 var cv = document.getElementById('sky'), ctx = cv.getContext('2d');
 var W=0, H=0, dpr=1, now=0;
 function size(){
-  dpr = Math.min(window.devicePixelRatio||1, 2);
+  dpr = Math.min(window.devicePixelRatio||1, (window.innerWidth <= 480 ? 1 : 1.5));
   var r = cv.getBoundingClientRect();
   W = Math.round(r.width) || cv.clientWidth || 320;
   H = Math.round(r.height) || cv.clientHeight || 320;
@@ -245,6 +245,8 @@ addEventListener('load', relayout);
 setTimeout(relayout, 50); setTimeout(relayout, 350); setTimeout(relayout, 900);
 
 var P = [], MAX = 1300, shake = 0;
+var LOW = false, slowFrames = 0, lastFrameMs = 16;
+function goLow(){ if(LOW) return; LOW = true; MAX = 420; buildWater(); }
 var GOLD = ['255,214,122','255,233,176','247,185,85','255,246,222','255,255,255'];
 var MULTI = ['255,120,120','140,220,255','160,255,170','255,200,120','220,160,255','255,255,255'];
 var SILVER = ['255,255,255','228,240,255','198,222,255','255,250,236'];
@@ -342,7 +344,7 @@ function sideX(pad){
 }
 function glitter(){
   if(reduce) return;
-  var n = 46;
+  var n = LOW ? 22 : 46;
   for(var i=0;i<n;i++){
     var lg = rnd(140,215);
     push({t:'g', x:sideX(0.02), y:rnd(-H*0.30, H*0.02),
@@ -368,9 +370,9 @@ function update(dt){
       if(p.tr > 1.6){ p.tr = 0; spark(p.x, p.y, rnd(-0.4,0.4), rnd(0.4,1.2), '255,214,150', rnd(12,24), rnd(0.7,1.4)); }
       if((finished || BAKED) && p.ty > H*0.44){ p.ty = rnd(H*0.56, H*0.645); }
       if(p.y <= p.ty || p.vy > -0.9){
-        bloom(p.x, p.y, (finished || BAKED) ? {count: 34, power: 2.3, flash: 18, ring: 0,
+        bloom(p.x, p.y, (finished || BAKED) ? {count: LOW ? 20 : 34, power: 2.3, flash: 18, ring: 0,
                          palette: Math.random() < 0.5 ? MULTI : GOLD, life: 0.75, gravity: 0.05}
-                       : {count: 108, power: 5.4, flash: 92,
+                       : {count: LOW ? 70 : 108, power: 5.4, flash: 92,
                          palette: Math.random() < 0.26 ? MULTI : GOLD});
         shake = Math.max(shake, 3.2);
         P.splice(i,1);
@@ -406,6 +408,7 @@ function draw(){
 
   for(var i=0;i<P.length;i++){
     var p = P[i];
+    if(p.x < -60 || p.x > W+60 || p.y < -60 || p.y > H+60) continue;
     if(p.t === 'f'){
       var k = 1 - Math.max(0, p.l)/p.L;
       var rr = p.r0 + (p.r1 - p.r0)*(1-Math.pow(1-k,2.2));
@@ -436,7 +439,7 @@ function draw(){
     }else{
       ctx.lineWidth = p.s*(0.45 + kk*0.85);
       ctx.beginPath(); ctx.moveTo(p.x - p.vx*3.6, p.y - p.vy*3.6); ctx.lineTo(p.x, p.y); ctx.stroke();
-      if(kk > 0.72 && p.s > 1.3){
+      if(kk > 0.72 && p.s > 1.3 && !LOW){
         ctx.globalAlpha *= 0.55;
         ctx.drawImage(glowSprite(p.c), p.x-6, p.y-6, 12, 12);
       }
@@ -453,8 +456,14 @@ var last = 0, running = true;
 function loop(ts){
   requestAnimationFrame(loop);
   if(!running) return;
-  var dt = last ? Math.min((ts-last)/16.67, 2.6) : 1;
+  var raw = last ? ts-last : 16;
+  var dt = last ? Math.min(raw/16.67, 2.6) : 1;
   last = ts; now = ts;
+  if(raw < 400){
+    lastFrameMs = lastFrameMs*0.9 + raw*0.1;
+    if(!LOW && lastFrameMs > 27 && ts > 2500) slowFrames++; else if(!LOW) slowFrames = Math.max(0, slowFrames-1);
+    if(slowFrames > 12) goLow();
+  }
   update(dt); draw(); drawWater(ts); textTick(ts); beatTick(ts);
 }
 requestAnimationFrame(loop);
@@ -570,7 +579,8 @@ var BAKED = false;
 function bakeText(){
   BAKED = true;
   var c = document.createElement('canvas');
-  c.width = Math.round(W*dpr); c.height = Math.round(H*dpr);
+  var bakeH = Math.min(H, Math.round(H*0.62));      /* the lettering never reaches past 62% of the sky */
+  c.width = Math.round(W*dpr); c.height = Math.round(bakeH*dpr);
   var g = c.getContext('2d');
   g.setTransform(dpr,0,0,dpr,0,0);
   g.globalCompositeOperation = 'lighter';
@@ -600,7 +610,7 @@ function bakeText(){
   TDbaked = c;
 }
 function spawnDust(x,y,c,spd){
-  if(dustP.length > 900) return;
+  if(dustP.length > (LOW ? 90 : 420)) return;
   dustP.push({x:x, y:y, vx:rnd(-0.22,0.22), vy:rnd(-0.1,0.35)+(spd||0)*0.1,
               l:rnd(50,120), L:120, s:rnd(0.55,1.25), c:c});
 }
@@ -609,9 +619,9 @@ function textTick(ts){
   ctx.globalCompositeOperation = 'source-over';
   if(TDbaked){
     ctx.globalAlpha = 1;
-    ctx.drawImage(TDbaked, 0, 0, W, H);
+    ctx.drawImage(TDbaked, 0, 0, W, Math.min(H, Math.round(H*0.62)));
     ctx.globalAlpha = 1;
-    if(dustP.length < 520 && Math.random() < 0.55){
+    if(dustP.length < (LOW ? 90 : 420) && Math.random() < (LOW ? 0.22 : 0.55)){
       var p2 = TD[(Math.random()*TD.length)|0];
       if(p2) spawnDust(p2.tx, p2.ty, p2.c, 0.4);
     }
@@ -627,10 +637,12 @@ function textTick(ts){
       var sp = Math.abs(p.vx)+Math.abs(p.vy);
       if(sp > 0.30){
         allSettled = false;
-        ctx.globalAlpha = 0.50;
-        ctx.strokeStyle = 'rgba('+p.c+',0.9)';
-        ctx.lineWidth = p.s*0.85;
-        ctx.beginPath(); ctx.moveTo(p.x - p.vx*2.8, p.y - p.vy*2.8); ctx.lineTo(p.x, p.y); ctx.stroke();
+        if(!LOW){
+          ctx.globalAlpha = 0.50;
+          ctx.strokeStyle = 'rgba('+p.c+',0.9)';
+          ctx.lineWidth = p.s*0.85;
+          ctx.beginPath(); ctx.moveTo(p.x - p.vx*2.8, p.y - p.vy*2.8); ctx.lineTo(p.x, p.y); ctx.stroke();
+        }
         if(p.dth < 0.045) spawnDust(p.x, p.y, p.c, sp);
       }
       var tw = 0.90 + 0.10*Math.sin(ts/420 + p.ph);
@@ -660,12 +672,13 @@ function textTick(ts){
 
 /* ==================== water reflection ==================== */
 var WATER = [];
+var WL_GRAD = null;
 function buildWater(){
   WATER = [];
-  var top = H*0.884, rows = 7, band = H - top;   /* the open band between the shoreline and the code panel */
+  var top = H*0.884, rows = LOW ? 4 : 7, band = H - top;   /* the open band between the shoreline and the code panel */
   for(var r=0;r<rows;r++){
     var y = top + band*(r/(rows-1)) + rnd(-1.6,1.6);
-    var step = 13.5 - r*0.9;
+    var step = (LOW ? 17 : 13.5) - r*0.9;
     var n = Math.max(6, Math.round(W/step));
     for(var i=0;i<n;i++){
       var near = Math.random() < 0.30;
@@ -673,27 +686,35 @@ function buildWater(){
       WATER.push({x: i*step + rnd(-4.0,4.0), y: y,
                   b: rnd(0.20,0.62)*(1 - r/(rows*2.2))*(near?1.3:1),
                   ph: Math.random()*6.283, sp: rnd(0.5,1.4), s: rnd(0.8,1.9),
-                  warm: Math.random() < 0.5});
+                  warm: Math.random() < 0.5, col: null});
     }
   }
 }
+var waterFrame = 0;
 function drawWater(ts){
+  waterFrame++;
+  if(LOW && (waterFrame & 1)) return;            /* half rate on slow devices */
   ctx.globalCompositeOperation = 'lighter';
-  ctx.globalAlpha = 1;
   /* lit waterline just under the city */
   var wl = H*0.884;
-  var gr = ctx.createLinearGradient(0, wl - H*0.02, 0, wl + H*0.02);
-  gr.addColorStop(0, 'rgba(120,150,190,0)');
-  gr.addColorStop(0.5, 'rgba(170,200,240,0.16)');
-  gr.addColorStop(1, 'rgba(120,150,190,0)');
-  ctx.fillStyle = gr;
+  if(!WL_GRAD){
+    WL_GRAD = ctx.createLinearGradient(0, wl - H*0.02, 0, wl + H*0.02);
+    WL_GRAD.addColorStop(0, 'rgba(120,150,190,0)');
+    WL_GRAD.addColorStop(0.5, 'rgba(170,200,240,0.16)');
+    WL_GRAD.addColorStop(1, 'rgba(120,150,190,0)');
+  }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = WL_GRAD;
   ctx.fillRect(0, wl - H*0.02, W, H*0.04);
   for(var i=0;i<WATER.length;i++){
     var w = WATER[i];
     var a = Math.min(0.95, w.b*(0.62 + 0.38*Math.abs(Math.sin(ts/900*w.sp + w.ph))));
-    ctx.fillStyle = w.warm ? 'rgba(255,214,150,'+a.toFixed(3)+')' : 'rgba(198,222,255,'+a.toFixed(3)+')';
+    if(!w.col) w.col = w.warm ? '255,214,150' : '198,222,255';
+    ctx.fillStyle = 'rgb('+w.col+')';
+    ctx.globalAlpha = a;
     ctx.fillRect(w.x, w.y + Math.sin(ts/800*w.sp + w.ph)*0.9, w.s, w.s*0.75);
   }
+  ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
 }
 
