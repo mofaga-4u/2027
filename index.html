@@ -95,9 +95,9 @@ body{
 .greet .g2{font-size:clamp(24px,7.4vw,34px);transform:translateY(8px);transition:transform 1s ease .1s}
 .greet.show .g1,.greet.show .g2{transform:none}
 #yearcv{width:100%;max-width:360px;height:clamp(58px,17vw,86px);display:block;margin-top:2px}
-.greet .sign{margin-top:2px;font-size:11px;color:#c9a86a;opacity:.75;letter-spacing:.02em}
+.greet .sign{margin-top:2px;font-size:11px;color:#d9b87c;opacity:.85;letter-spacing:.02em}
 .greet.show .sign{animation:fadein 1.4s ease .9s both}
-@keyframes fadein{from{opacity:0}to{opacity:.75}}
+@keyframes fadein{from{opacity:0}to{opacity:.85}}
 
 /* ---------- tap to start ---------- */
 .start{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -519,7 +519,7 @@ function startShow(){
   started = true; startAt = Date.now();
   startEl.classList.add('hide');
   snd.classList.add('on');
-  initAudio();
+  try{ initAudio(); }catch(err){}
   setTimeout(function(){ rocket(rnd(W*0.25, W*0.75)); }, 150);
   setTimeout(function(){ burst(W*0.5, H*0.3, {count: 110, power: 5.4}); sfxBurst(1.1); }, 900);
   setTimeout(tick, 1150);
