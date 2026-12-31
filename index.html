@@ -134,6 +134,26 @@ body{
   #yearcv{height:clamp(48px,14vw,64px)}
   .greet{padding-bottom:10%}
 }
+
+/* ---------- particle-text scene (2027) ---------- */
+@font-face{font-family:'Script2027';src:url('DancingScript.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Serif2027';src:url('PlayfairDisplay.woff2') format('woff2');font-weight:900;font-style:normal;font-display:block}
+.horizon{bottom:13.5%;height:25%}
+.greet{position:absolute;inset-inline:0;left:0;right:0;top:50.5%;bottom:auto;padding:0;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;pointer-events:none}
+.greet .halo{display:none}
+.greet .g1,.greet .g2{font-family:'CairoX',system-ui,sans-serif;font-weight:700;line-height:1.45;
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#f4d6a4;color:#f4d6a4;
+  text-shadow:0 0 12px rgba(247,205,127,.5),0 0 28px rgba(247,205,127,.2);
+  opacity:0;filter:blur(7px);transform:translateY(9px);
+  transition:opacity .95s ease,transform .95s ease,filter .95s ease}
+.greet .g1{font-size:clamp(13px,3.9vw,17px)}
+.greet .g2{font-size:clamp(16px,4.9vw,21px);transition-delay:.5s}
+.greet.show .g1,.greet.show .g2{opacity:1;filter:blur(0);transform:none}
+.greet .sign{margin-top:4px;font-size:10.5px;color:#d9b87c;opacity:0;transition:opacity 1s ease 1.05s}
+.greet.show .sign{opacity:.9;animation:none}
+.code{font-size:clamp(8.5px,2.35vw,10px);line-height:1.45;padding:8px 10px 10px 6px}
+@media (max-height:700px){.greet{top:45%}}
 </style>
 <body>
 <audio id="bgm" src="song.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
@@ -143,10 +163,8 @@ body{
     <canvas id="sky"></canvas>
     <div class="horizon"><svg viewBox="0 0 400 132" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c987" stop-opacity=".10"/><stop offset="1" stop-color="#f0c987" stop-opacity="0"/></linearGradient></defs><g fill="#02040a"><rect x="-8" y="63" width="6" height="37"/><rect x="0" y="88" width="9" height="12"/><rect x="11" y="70" width="18" height="30"/><rect x="35" y="87" width="15" height="13"/><rect x="53" y="62" width="18" height="38"/><rect x="73" y="75" width="18" height="25"/><rect x="97" y="80" width="9" height="20"/><rect x="107" y="63" width="7" height="37"/><rect x="120" y="74" width="12" height="26"/><rect x="133" y="61" width="9" height="39"/><rect x="145" y="61" width="9" height="39"/><rect x="157" y="69" width="6" height="31"/><rect x="165" y="84" width="6" height="16"/><rect x="173" y="92" width="12" height="8"/><rect x="185" y="86" width="6" height="14"/><rect x="191" y="86" width="10" height="14"/><rect x="203" y="64" width="15" height="36"/><rect x="218" y="90" width="12" height="10"/><rect x="231" y="89" width="7" height="11"/><rect x="244" y="62" width="10" height="38"/><rect x="255" y="74" width="10" height="26"/><rect x="268" y="67" width="7" height="33"/><rect x="275" y="57" width="6" height="43"/><rect x="283" y="76" width="9" height="24"/><rect x="293" y="61" width="12" height="39"/><rect x="306" y="66" width="15" height="34"/><rect x="323" y="66" width="18" height="34"/><rect x="342" y="56" width="12" height="44"/><rect x="355" y="75" width="10" height="25"/><rect x="365" y="77" width="18" height="23"/><rect x="389" y="66" width="9" height="34"/><rect x="404" y="82" width="6" height="18"/><rect x="62" y="36" width="22" height="64"/><rect x="65" y="22" width="16" height="16"/><path d="M73.0 0 L83 22 L63 22 Z"/></g><g fill="#ffd9a0"><rect x="-6" y="66" width="1.1" height="1.6" opacity="0.62"/><rect x="-6" y="96" width="1.1" height="1.6" opacity="0.37"/><rect x="2" y="91" width="1.1" height="1.6" opacity="0.68"/><rect x="17" y="88" width="1.1" height="1.6" opacity="0.75"/><rect x="17" y="93" width="1.1" height="1.6" opacity="0.7"/><rect x="21" y="78" width="1.1" height="1.6" opacity="0.25"/><rect x="25" y="73" width="1.1" height="1.6" opacity="0.3"/><rect x="25" y="83" width="1.1" height="1.6" opacity="0.61"/><rect x="41" y="90" width="1.1" height="1.6" opacity="0.27"/><rect x="45" y="90" width="1.1" height="1.6" opacity="0.18"/><rect x="55" y="80" width="1.1" height="1.6" opacity="0.5"/><rect x="55" y="85" width="1.1" height="1.6" opacity="0.2"/><rect x="55" y="95" width="1.1" height="1.6" opacity="0.61"/><rect x="59" y="70" width="1.1" height="1.6" opacity="0.42"/><rect x="59" y="80" width="1.1" height="1.6" opacity="0.71"/><rect x="59" y="85" width="1.1" height="1.6" opacity="0.47"/><rect x="63" y="90" width="1.1" height="1.6" opacity="0.56"/><rect x="75" y="78" width="1.1" height="1.6" opacity="0.25"/><rect x="75" y="83" width="1.1" height="1.6" opacity="0.46"/><rect x="75" y="88" width="1.1" height="1.6" opacity="0.21"/><rect x="79" y="78" width="1.1" height="1.6" opacity="0.63"/><rect x="79" y="83" width="1.1" height="1.6" opacity="0.56"/><rect x="79" y="88" width="1.1" height="1.6" opacity="0.45"/><rect x="87" y="88" width="1.1" height="1.6" opacity="0.31"/><rect x="87" y="93" width="1.1" height="1.6" opacity="0.29"/><rect x="99" y="83" width="1.1" height="1.6" opacity="0.37"/><rect x="99" y="88" width="1.1" height="1.6" opacity="0.31"/><rect x="99" y="93" width="1.1" height="1.6" opacity="0.4"/><rect x="103" y="83" width="1.1" height="1.6" opacity="0.5"/><rect x="103" y="88" width="1.1" height="1.6" opacity="0.66"/><rect x="103" y="93" width="1.1" height="1.6" opacity="0.23"/><rect x="109" y="76" width="1.1" height="1.6" opacity="0.65"/><rect x="109" y="86" width="1.1" height="1.6" opacity="0.53"/><rect x="109" y="91" width="1.1" height="1.6" opacity="0.83"/><rect x="122" y="87" width="1.1" height="1.6" opacity="0.31"/><rect x="122" y="97" width="1.1" height="1.6" opacity="0.57"/><rect x="126" y="77" width="1.1" height="1.6" opacity="0.35"/><rect x="126" y="97" width="1.1" height="1.6" opacity="0.62"/><rect x="130" y="77" width="1.1" height="1.6" opacity="0.29"/><rect x="130" y="97" width="1.1" height="1.6" opacity="0.79"/><rect x="135" y="64" width="1.1" height="1.6" opacity="0.5"/><rect x="135" y="74" width="1.1" height="1.6" opacity="0.61"/><rect x="139" y="69" width="1.1" height="1.6" opacity="0.35"/><rect x="147" y="79" width="1.1" height="1.6" opacity="0.24"/><rect x="147" y="84" width="1.1" height="1.6" opacity="0.26"/><rect x="147" y="94" width="1.1" height="1.6" opacity="0.53"/><rect x="151" y="89" width="1.1" height="1.6" opacity="0.58"/><rect x="187" y="94" width="1.1" height="1.6" opacity="0.53"/><rect x="193" y="94" width="1.1" height="1.6" opacity="0.52"/><rect x="205" y="72" width="1.1" height="1.6" opacity="0.5"/><rect x="205" y="82" width="1.1" height="1.6" opacity="0.3"/><rect x="209" y="67" width="1.1" height="1.6" opacity="0.2"/><rect x="220" y="93" width="1.1" height="1.6" opacity="0.61"/><rect x="246" y="85" width="1.1" height="1.6" opacity="0.51"/><rect x="246" y="95" width="1.1" height="1.6" opacity="0.2"/><rect x="250" y="65" width="1.1" height="1.6" opacity="0.44"/><rect x="257" y="82" width="1.1" height="1.6" opacity="0.43"/><rect x="257" y="87" width="1.1" height="1.6" opacity="0.37"/><rect x="257" y="92" width="1.1" height="1.6" opacity="0.46"/><rect x="261" y="82" width="1.1" height="1.6" opacity="0.85"/><rect x="261" y="92" width="1.1" height="1.6" opacity="0.68"/><rect x="270" y="75" width="1.1" height="1.6" opacity="0.37"/><rect x="270" y="80" width="1.1" height="1.6" opacity="0.41"/><rect x="270" y="90" width="1.1" height="1.6" opacity="0.32"/><rect x="270" y="95" width="1.1" height="1.6" opacity="0.65"/><rect x="277" y="60" width="1.1" height="1.6" opacity="0.47"/><rect x="277" y="65" width="1.1" height="1.6" opacity="0.4"/><rect x="277" y="95" width="1.1" height="1.6" opacity="0.79"/><rect x="289" y="84" width="1.1" height="1.6" opacity="0.44"/><rect x="295" y="69" width="1.1" height="1.6" opacity="0.83"/><rect x="295" y="79" width="1.1" height="1.6" opacity="0.24"/><rect x="295" y="84" width="1.1" height="1.6" opacity="0.31"/><rect x="299" y="69" width="1.1" height="1.6" opacity="0.47"/><rect x="299" y="89" width="1.1" height="1.6" opacity="0.25"/><rect x="303" y="64" width="1.1" height="1.6" opacity="0.5"/><rect x="303" y="94" width="1.1" height="1.6" opacity="0.8"/><rect x="312" y="74" width="1.1" height="1.6" opacity="0.63"/><rect x="312" y="84" width="1.1" height="1.6" opacity="0.67"/><rect x="312" y="94" width="1.1" height="1.6" opacity="0.41"/><rect x="316" y="74" width="1.1" height="1.6" opacity="0.53"/><rect x="316" y="84" width="1.1" height="1.6" opacity="0.66"/><rect x="325" y="94" width="1.1" height="1.6" opacity="0.21"/><rect x="329" y="89" width="1.1" height="1.6" opacity="0.28"/><rect x="333" y="74" width="1.1" height="1.6" opacity="0.66"/><rect x="333" y="89" width="1.1" height="1.6" opacity="0.32"/><rect x="337" y="69" width="1.1" height="1.6" opacity="0.78"/><rect x="344" y="69" width="1.1" height="1.6" opacity="0.42"/><rect x="344" y="74" width="1.1" height="1.6" opacity="0.77"/><rect x="344" y="89" width="1.1" height="1.6" opacity="0.33"/><rect x="348" y="59" width="1.1" height="1.6" opacity="0.44"/><rect x="348" y="64" width="1.1" height="1.6" opacity="0.6"/><rect x="348" y="69" width="1.1" height="1.6" opacity="0.32"/><rect x="348" y="79" width="1.1" height="1.6" opacity="0.64"/><rect x="348" y="84" width="1.1" height="1.6" opacity="0.69"/><rect x="348" y="94" width="1.1" height="1.6" opacity="0.44"/><rect x="352" y="59" width="1.1" height="1.6" opacity="0.62"/><rect x="352" y="79" width="1.1" height="1.6" opacity="0.57"/><rect x="352" y="89" width="1.1" height="1.6" opacity="0.82"/><rect x="357" y="78" width="1.1" height="1.6" opacity="0.75"/><rect x="357" y="88" width="1.1" height="1.6" opacity="0.82"/><rect x="357" y="93" width="1.1" height="1.6" opacity="0.47"/><rect x="361" y="83" width="1.1" height="1.6" opacity="0.67"/><rect x="361" y="88" width="1.1" height="1.6" opacity="0.55"/><rect x="367" y="90" width="1.1" height="1.6" opacity="0.42"/><rect x="367" y="95" width="1.1" height="1.6" opacity="0.48"/><rect x="371" y="80" width="1.1" height="1.6" opacity="0.83"/><rect x="371" y="85" width="1.1" height="1.6" opacity="0.41"/><rect x="375" y="80" width="1.1" height="1.6" opacity="0.28"/><rect x="375" y="85" width="1.1" height="1.6" opacity="0.48"/><rect x="375" y="90" width="1.1" height="1.6" opacity="0.52"/><rect x="379" y="80" width="1.1" height="1.6" opacity="0.31"/><rect x="391" y="74" width="1.1" height="1.6" opacity="0.55"/><rect x="391" y="89" width="1.1" height="1.6" opacity="0.37"/><rect x="395" y="79" width="1.1" height="1.6" opacity="0.45"/><rect x="395" y="89" width="1.1" height="1.6" opacity="0.85"/><rect x="406" y="90" width="1.1" height="1.6" opacity="0.66"/><rect x="406" y="95" width="1.1" height="1.6" opacity="0.2"/><rect x="66" y="41" width="1.2" height="1.8" opacity="0.55"/><rect x="66" y="47" width="1.2" height="1.8" opacity="0.39"/><rect x="66" y="77" width="1.2" height="1.8" opacity="0.31"/><rect x="66" y="89" width="1.2" height="1.8" opacity="0.79"/><rect x="70" y="41" width="1.2" height="1.8" opacity="0.21"/><rect x="70" y="47" width="1.2" height="1.8" opacity="0.48"/><rect x="70" y="59" width="1.2" height="1.8" opacity="0.21"/><rect x="70" y="65" width="1.2" height="1.8" opacity="0.37"/><rect x="70" y="71" width="1.2" height="1.8" opacity="0.45"/><rect x="70" y="77" width="1.2" height="1.8" opacity="0.52"/><rect x="70" y="83" width="1.2" height="1.8" opacity="0.53"/><rect x="74" y="47" width="1.2" height="1.8" opacity="0.77"/><rect x="74" y="59" width="1.2" height="1.8" opacity="0.84"/><rect x="74" y="65" width="1.2" height="1.8" opacity="0.28"/><rect x="74" y="77" width="1.2" height="1.8" opacity="0.46"/><rect x="74" y="83" width="1.2" height="1.8" opacity="0.28"/><rect x="78" y="41" width="1.2" height="1.8" opacity="0.83"/><rect x="78" y="47" width="1.2" height="1.8" opacity="0.28"/><rect x="78" y="53" width="1.2" height="1.8" opacity="0.32"/><rect x="78" y="65" width="1.2" height="1.8" opacity="0.23"/><rect x="78" y="71" width="1.2" height="1.8" opacity="0.77"/><rect x="78" y="77" width="1.2" height="1.8" opacity="0.5"/><rect x="78" y="89" width="1.2" height="1.8" opacity="0.34"/><rect x="78" y="95" width="1.2" height="1.8" opacity="0.69"/><rect x="82" y="47" width="1.2" height="1.8" opacity="0.39"/><rect x="82" y="53" width="1.2" height="1.8" opacity="0.57"/><rect x="82" y="59" width="1.2" height="1.8" opacity="0.67"/><rect x="82" y="71" width="1.2" height="1.8" opacity="0.72"/><rect x="82" y="95" width="1.2" height="1.8" opacity="0.41"/></g><circle cx="73.0" cy="53" r="6.4" fill="none" stroke="#f0c987" stroke-width="1.1" opacity=".85"/><circle cx="73.0" cy="53" r="4.2" fill="#f7d79b" opacity=".18"/><line x1="73.0" y1="53" x2="73.0" y2="48.8" stroke="#ffe6b8" stroke-width="1" opacity=".95"/><line x1="73.0" y1="53" x2="76.0" y2="54.4" stroke="#ffe6b8" stroke-width="1" opacity=".95"/><circle cx="73.0" cy="0" r="1.4" fill="#ffd9a0" opacity=".9"/><rect x="0" y="100" width="400" height="32" fill="#02040a"/><rect x="0" y="100" width="400" height="1" fill="#f0c987" opacity=".18"/><rect x="0" y="101" width="400" height="10" fill="url(#glow)"/><g fill="#ffd9a0"></g></svg></div>
     <div class="greet" id="greet">
-      <div class="halo"></div>
       <div class="g1">كل سنة وانتي طيبة</div>
       <div class="g2">يا رانيا</div>
-      <canvas id="yearcv"></canvas>
       <div class="sign">من أحمد</div>
     </div>
     <div class="start" id="start">
@@ -213,7 +231,11 @@ function size(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 size();
-addEventListener('resize', size, {passive:true});
+buildWater();
+addEventListener('resize', function(){
+  size(); buildWater();
+  if(TEXT_READY && GRP.year > 1e14){ TEXT_READY = false; TDbaked = null; buildText(); }
+}, {passive:true});
 
 var P = [], MAX = 1300, shake = 0;
 var GOLD = ['255,214,122','255,233,176','247,185,85','255,246,222','255,255,255'];
@@ -289,6 +311,15 @@ function bloom(x,y,o){
     push({t:'s', x:x, y:y, px:x, py:y,
           vx:Math.cos(a3)*sp3, vy:Math.sin(a3)*sp3,
           c:'255,255,255', l:lf3, L:lf3, s:2.3, ph:0, g:gv*0.8, dr:0.99});
+  }
+}
+function bigShell(x,y){
+  bloom(x, y, {count:200, power:6.4, flash:180, ring:18, life:1.05, palette:SILVER, gravity:0.048});
+  var cols = ['255,116,116','140,214,255','150,255,168','255,206,120','222,158,255','255,255,240'];
+  for(var i=0;i<7;i++){
+    var a = i/7*6.2832 + rnd(-0.18,0.18), r = rnd(H*0.05, H*0.11);
+    bloom(x + Math.cos(a)*r, y + Math.sin(a)*r,
+          {count:44, power:2.5, flash:34, palette:[cols[i%6]], gravity:0.055, life:0.85, drag:0.984});
   }
 }
 function rocket(x, quiet){
@@ -394,7 +425,7 @@ function draw(){
       ctx.drawImage(glowSprite(p.c), p.x-11, p.y-11, 22, 22);
     }else{
       ctx.lineWidth = p.s*(0.45 + kk*0.85);
-      ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(p.x - p.vx*3.6, p.y - p.vy*3.6); ctx.lineTo(p.x, p.y); ctx.stroke();
       if(kk > 0.72 && p.s > 1.3){
         ctx.globalAlpha *= 0.55;
         ctx.drawImage(glowSprite(p.c), p.x-6, p.y-6, 12, 12);
@@ -414,71 +445,220 @@ function loop(ts){
   if(!running) return;
   var dt = last ? Math.min((ts-last)/16.67, 2.6) : 1;
   last = ts; now = ts;
-  update(dt); draw(); yearTick(ts); beatTick(ts);
+  update(dt); draw(); drawWater(ts); textTick(ts); beatTick(ts);
 }
 requestAnimationFrame(loop);
 document.addEventListener('visibilitychange', function(){
   running = !document.hidden; if(running) last = 0;
 });
-/* ==================== year "2027" made of particles ==================== */
-var yc = document.getElementById('yearcv'), yctx = yc.getContext('2d');
-var YP = [], yW = 0, yH = 0, yFormed = 0;
-function buildYear(){
-  yW = yc.clientWidth || 300; yH = yc.clientHeight || 70;
-  var d = Math.min(window.devicePixelRatio||1, 2);
-  yc.width = Math.round(yW*d); yc.height = Math.round(yH*d);
-  yctx.setTransform(d,0,0,d,0,0);
+/* ==================== particle text: "Happy New Year" + "2027" ==================== */
+var TD = [], TDbaked = null, dustP = [], HALO = [], TEXT_READY = false;
+var GRP = {hny: 1e15, year: 1e15};
+var P_SILVER = ['255,255,255','238,245,255','216,232,255','255,252,240'];
+var P_GOLD   = ['255,214,122','255,238,182','240,176,84','255,250,228'];
+
+function textBoxes(){
+  return {
+    hny:  {cx: W*0.50, cy: H*0.125, w: W*0.840, maxH: H*0.150},
+    year: {cx: W*0.50, cy: H*0.330, w: W*0.900, maxH: H*0.300}
+  };
+}
+function sampleLine(text, family, weight, box, targetCount, palette, rMin, rMax, grp){
+  var probe = document.createElement('canvas').getContext('2d');
+  var base = 240;
+  probe.font = weight+' '+base+'px '+family;
+  var w0 = probe.measureText(text).width || 1;
+  var fs = base * (box.w / w0);
+  if(fs > box.maxH) fs = box.maxH;
   var off = document.createElement('canvas');
-  off.width = Math.max(1, Math.round(yW)); off.height = Math.max(1, Math.round(yH));
+  var pad = Math.ceil(fs*0.35);
+  off.width = Math.ceil(box.w + pad*2);
+  off.height = Math.ceil(fs*1.6);
   var o = off.getContext('2d');
-  o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle';
-  var fs = Math.round(yH*0.92);
-  o.font = '700 '+fs+'px Georgia, "Times New Roman", serif';
-  var tw = o.measureText('2027').width;
-  if(tw > yW*0.97){
-    fs = Math.floor(fs*(yW*0.97)/tw);
-    o.font = '700 '+fs+'px Georgia, "Times New Roman", serif';
-  }
-  o.fillText('2027', yW/2, yH*0.55);
-  var data = o.getImageData(0,0,off.width,off.height).data;
-  var step = Math.max(2, Math.round(yW/150));
+  o.font = weight+' '+fs+'px '+family;
+  o.textAlign = 'center'; o.textBaseline = 'middle';
+  o.fillStyle = '#fff';
+  o.fillText(text, off.width/2, off.height*0.52);
+  var d = o.getImageData(0,0,off.width,off.height).data;
   var pts = [];
-  for(var y=0;y<yH;y+=step){
-    for(var x=0;x<yW;x+=step){
-      if(data[(y*off.width+x)*4+3] > 140) pts.push([x,y]);
+  for(var stp=3; stp<=9; stp++){
+    pts = [];
+    for(var y=0;y<off.height;y+=stp){
+      for(var x=0;x<off.width;x+=stp){
+        if(d[(y*off.width+x)*4+3] > 132) pts.push(x + (Math.random()-0.5)*0.8, y + (Math.random()-0.5)*0.8);
+      }
+    }
+    if(pts.length/2 <= targetCount) break;
+  }
+  var mask = document.createElement('canvas');
+  mask.width = off.width; mask.height = off.height;
+  var mo = mask.getContext('2d');
+  mo.drawImage(off, 0, 0);
+  mo.globalCompositeOperation = 'source-in';
+  mo.fillStyle = grp === 'hny' ? 'rgb(198,224,255)' : 'rgb(255,199,108)';
+  mo.fillRect(0, 0, mask.width, mask.height);
+  HALO.push({c: mask, ox: box.cx - off.width/2, oy: box.cy - off.height/2, grp: grp});
+  var n = pts.length/2, ox = box.cx - off.width/2, oy = box.cy - off.height/2;
+  for(var i=0;i<n;i++){
+    var tx = ox + pts[i*2], ty = oy + pts[i*2+1];
+    TD.push({
+      g: grp, tx: tx, ty: ty,
+      x: tx + (Math.random()-0.5)*W*0.95,
+      y: ty + (Math.random()-0.45)*H*0.85,
+      vx: 0, vy: 0, t0: 1e15,
+      s: rnd(rMin, rMax),
+      c: palette[(Math.random()*palette.length)|0],
+      ph: Math.random()*6.283, dth: Math.random()
+    });
+  }
+  return n;
+}
+function buildText(){
+  if(TEXT_READY) return;
+  TD = []; TDbaked = null; dustP = []; HALO = [];
+  var b = textBoxes();
+  sampleLine('Happy New Year', '"Script2027", "Dancing Script", cursive', '700', b.hny, 1700, P_SILVER, 0.55, 0.95, 'hny');
+  sampleLine('2027', '"Serif2027", "Playfair Display", Georgia, serif', '900', b.year, 2800, P_GOLD, 0.65, 1.10, 'year');
+  TEXT_READY = true;
+  GRP.hny = 1e15; GRP.year = 1e15;
+}
+function startText(grp){
+  if(!TEXT_READY){
+    startText.n = (startText.n||0)+1;
+    if(startText.n < 60) setTimeout(function(){ startText(grp); }, 220);
+    return;
+  }
+  var t = performance.now();
+  GRP[grp] = t;
+  for(var i=0;i<TD.length;i++){
+    var p = TD[i];
+    if(p.g !== grp) continue;
+    p.t0 = t + (p.tx/W)*430 + Math.random()*260;
+  }
+}
+function bakeText(){
+  var c = document.createElement('canvas');
+  c.width = Math.round(W*dpr); c.height = Math.round(H*dpr);
+  var g = c.getContext('2d');
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.globalCompositeOperation = 'lighter';
+  for(var h=0;h<HALO.length;h++){
+    var H2 = HALO[h];
+    g.save(); g.globalAlpha = 0.38;
+    try{ g.filter = 'blur(6px)'; }catch(e){}
+    g.drawImage(H2.c, H2.ox, H2.oy); g.restore();
+    g.save(); g.globalAlpha = 0.20;
+    try{ g.filter = 'blur(16px)'; }catch(e){}
+    g.drawImage(H2.c, H2.ox, H2.oy); g.restore();
+  }
+  g.globalCompositeOperation = 'source-over';
+  for(var i=0;i<TD.length;i++){
+    var p = TD[i];
+    g.globalAlpha = 1;
+    g.fillStyle = 'rgb('+p.c+')';
+    g.fillRect(p.tx - p.s, p.ty - p.s, p.s*2, p.s*2);
+    if(p.dth > 0.96){
+      g.globalAlpha = 0.30;
+      g.drawImage(glowSprite(p.c), p.tx - p.s*4, p.ty - p.s*4, p.s*8, p.s*8);
     }
   }
-  if(pts.length > 1400){
-    var keep = [], s = pts.length/1400;
-    for(var i=0;i<pts.length;i+=s) keep.push(pts[Math.floor(i)]);
-    pts = keep;
-  }
-  YP = pts.map(function(p){
-    var top = p[1] < yH*0.42;
-    return {x: yW/2 + (Math.random()-0.5)*yW*1.5, y: yH*0.5 + (Math.random()-0.5)*yH*4.2,
-            tx: p[0], ty: p[1], vx: 0, vy: 0, s: 1,
-            c: top ? '#fff6dd' : (Math.random() < 0.45 ? '#f7cd7f' : '#e0a75a'),
-            ph: Math.random()*6.283};
-  });
-  yFormed = 0;
+  TDbaked = c;
 }
-function yearTick(ts){
-  if(!YP.length) return;
-  yctx.clearRect(0,0,yW,yH);
-  var settled = 0;
-  for(var i=0;i<YP.length;i++){
-    var p = YP[i];
-    p.vx += (p.tx - p.x)*0.062; p.vy += (p.ty - p.y)*0.062;
-    p.vx *= 0.86; p.vy *= 0.86;
-    p.x += p.vx; p.y += p.vy;
-    if(Math.abs(p.tx-p.x) < 0.6 && Math.abs(p.ty-p.y) < 0.6) settled++;
-    var a = 0.72 + 0.28*Math.sin(ts/560 + p.ph);
-    yctx.globalAlpha = a;
-    yctx.fillStyle = p.c;
-    yctx.fillRect(p.x, p.y, 2, 2);
-    if(p.ph > 5.6){ yctx.globalAlpha = a*0.35; yctx.fillRect(p.x-0.6, p.y-0.6, 3.2, 3.2); }
+function spawnDust(x,y,c,spd){
+  if(dustP.length > 900) return;
+  dustP.push({x:x, y:y, vx:rnd(-0.22,0.22), vy:rnd(-0.1,0.35)+(spd||0)*0.1,
+              l:rnd(50,120), L:120, s:rnd(0.55,1.25), c:c});
+}
+function textTick(ts){
+  if(!TEXT_READY) return;
+  ctx.globalCompositeOperation = 'source-over';
+  if(TDbaked){
+    ctx.globalAlpha = 1;
+    ctx.drawImage(TDbaked, 0, 0, W, H);
+    ctx.globalAlpha = 1;
+    if(dustP.length < 520 && Math.random() < 0.55){
+      var p2 = TD[(Math.random()*TD.length)|0];
+      if(p2) spawnDust(p2.tx, p2.ty, p2.c, 0.4);
+    }
+  }else{
+    var allSettled = true, started = 0;
+    for(var i=0;i<TD.length;i++){
+      var p = TD[i];
+      if(ts < p.t0){ allSettled = false; continue; }
+      started++;
+      p.vx += (p.tx - p.x)*0.085; p.vy += (p.ty - p.y)*0.085;
+      p.vx *= 0.80; p.vy *= 0.80;
+      p.x += p.vx; p.y += p.vy;
+      var sp = Math.abs(p.vx)+Math.abs(p.vy);
+      if(sp > 0.30){
+        allSettled = false;
+        ctx.globalAlpha = 0.50;
+        ctx.strokeStyle = 'rgba('+p.c+',0.9)';
+        ctx.lineWidth = p.s*0.85;
+        ctx.beginPath(); ctx.moveTo(p.x - p.vx*2.8, p.y - p.vy*2.8); ctx.lineTo(p.x, p.y); ctx.stroke();
+        if(p.dth < 0.045) spawnDust(p.x, p.y, p.c, sp);
+      }
+      var tw = 0.90 + 0.10*Math.sin(ts/420 + p.ph);
+      ctx.globalAlpha = tw;
+      ctx.fillStyle = 'rgb('+p.c+')';
+      ctx.fillRect(p.x - p.s, p.y - p.s, p.s*2, p.s*2);
+      if(p.dth > 0.965){
+        ctx.globalAlpha = tw*0.25;
+        ctx.drawImage(glowSprite(p.c), p.x - p.s*4, p.y - p.s*4, p.s*8, p.s*8);
+      }
+    }
+    if(allSettled && started > 0 && GRP.year < ts) bakeText();
   }
-  yctx.globalAlpha = 1;
+  for(var j=dustP.length-1;j>=0;j--){
+    var q = dustP[j];
+    q.vy += 0.035; q.x += q.vx; q.y += q.vy; q.l -= 1;
+    var k = q.l/q.L;
+    if(k <= 0 || q.y > H*0.99){ dustP.splice(j,1); continue; }
+    ctx.globalAlpha = 0.55*k;
+    ctx.strokeStyle = 'rgba('+q.c+',0.95)';
+    ctx.lineWidth = q.s;
+    ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.vx*1.8, q.y - q.vy*3.2 - 1.5); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+/* ==================== water reflection ==================== */
+var WATER = [];
+function buildWater(){
+  WATER = [];
+  var top = H*0.868, rows = 17;
+  for(var r=0;r<rows;r++){
+    var y = top + (H-top)*(r/(rows-1));
+    var n = Math.round(74 - r*2.6);
+    for(var i=0;i<n;i++){
+      var warm = Math.random() < 0.42;
+      var near = Math.random() < 0.30;              /* brighter streaks right under the skyline */
+      WATER.push({x: Math.random()*W, y: y + rnd(-1.4,1.4),
+                  b: rnd(0.30,1.00)*(1 - r/(rows*2.6))*(near?1.35:1),
+                  ph: Math.random()*6.283, sp: rnd(0.5,1.7), s: rnd(1.2,2.6),
+                  warm: warm});
+    }
+  }
+}
+function drawWater(ts){
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = 1;
+  /* lit waterline just under the city */
+  var wl = H*0.868;
+  var gr = ctx.createLinearGradient(0, wl - H*0.02, 0, wl + H*0.02);
+  gr.addColorStop(0, 'rgba(120,150,190,0)');
+  gr.addColorStop(0.5, 'rgba(150,180,220,0.10)');
+  gr.addColorStop(1, 'rgba(120,150,190,0)');
+  ctx.fillStyle = gr;
+  ctx.fillRect(0, wl - H*0.02, W, H*0.04);
+  for(var i=0;i<WATER.length;i++){
+    var w = WATER[i];
+    var a = w.b*(0.40 + 0.60*Math.abs(Math.sin(ts/900*w.sp + w.ph)));
+    ctx.fillStyle = w.warm ? 'rgba(255,214,150,'+a.toFixed(3)+')' : 'rgba(198,222,255,'+a.toFixed(3)+')';
+    ctx.fillRect(w.x, w.y + Math.sin(ts/800*w.sp + w.ph)*0.9, w.s, w.s*0.75);
+  }
+  ctx.globalCompositeOperation = 'source-over';
 }
 
 /* ==================== typing ==================== */
@@ -576,15 +756,14 @@ function finish(){
   prog.style.width = '100%';
   editor.classList.add('run');
   setTimeout(function(){
-    bloom(W*0.50, H*0.16, {count: 190, power: 6.2, flash: 165, ring: 14, life: 1.15});
-    bloom(W*0.17, H*0.28, {count: 96, power: 4.6, flash: 88, palette: SILVER});
-    bloom(W*0.83, H*0.24, {count: 96, power: 4.6, flash: 88, palette: MULTI});
+    bigShell(W*0.50, H*0.20);
+    bloom(W*0.17, H*0.30, {count: 96, power: 4.6, flash: 88, palette: SILVER});
+    bloom(W*0.83, H*0.26, {count: 96, power: 4.6, flash: 88, palette: MULTI});
     shake = 7;
   }, 60);
-  setTimeout(function(){ buildYear(); greet.classList.add('show'); }, 190);
-  setTimeout(function(){ glitter(); }, 1500);
-  setTimeout(function(){ glitter(); }, 3400);
-  setTimeout(function(){ glitter(); }, 5600);
+  setTimeout(function(){ glitter(); }, 1200);
+  setTimeout(function(){ glitter(); }, 3200);
+  setTimeout(function(){ glitter(); }, 5400);
 }
 function tick(){
   if(finished) return;
@@ -648,9 +827,14 @@ function startShow(){
   startEl.classList.add('hide');
   snd.classList.add('on');
   try{ musicStart(); }catch(err){}
-  setTimeout(function(){ rocket(rnd(W*0.30, W*0.70)); }, 120);
+  setTimeout(function(){ rocket(rnd(W*0.34, W*0.66)); }, 130);
+  setTimeout(function(){ bigShell(W*0.50, H*0.30); shake = 6; }, 1150);
+  setTimeout(function(){ glitter(); }, 2100);
+  setTimeout(function(){ startText('hny'); }, 2350);
+  setTimeout(function(){ startText('year'); }, 3500);
+  setTimeout(function(){ greet.classList.add('show'); }, 6350);
   setTimeout(tick, TYPE_START);
-  setTimeout(autoFire, 2600);
+  setTimeout(autoFire, 3200);
 }
 document.addEventListener('pointerdown', function(){ startShow(); });
 ['touchstart','touchend','click'].forEach(function(ev){
@@ -676,13 +860,20 @@ snd.addEventListener('click', function(e){
   snd.setAttribute('aria-label', musicMuted ? 'تشغيل الأغنية' : 'كتم الأغنية');
 });
 
-addEventListener('resize', function(){ if(finished) buildYear(); }, {passive:true});
 
 if(reduce){
   started = true;
   startEl.classList.add('hide');
   finish();
 }
+try{
+  if(document.fonts && document.fonts.load){
+    Promise.all([
+      document.fonts.load('700 100px "Script2027"'),
+      document.fonts.load('900 100px "Serif2027"')
+    ]).then(buildText).catch(buildText);
+  }else{ buildText(); }
+}catch(e){ buildText(); }
 })();
 </script>
 </body>
