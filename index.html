@@ -236,7 +236,7 @@ function update(dt){
     if(p.t === 'r'){
       p.x += p.vx; p.y += p.vy; p.vy *= 0.995;
       if(p.y <= p.ty || p.vy > -1.1){
-        burst(p.x, p.y, {count: 82, power: 4.9});
+        burst(p.x, p.y, {count: 96, power: 5.3, colors: Math.random() < 0.25 ? cools : golds});
         P.splice(i,1);
       }
       continue;
@@ -249,7 +249,7 @@ function update(dt){
 }
 function draw(){
   ctx.globalCompositeOperation = 'destination-out';
-  ctx.fillStyle = 'rgba(0,0,0,0.19)';
+  ctx.fillStyle = 'rgba(0,0,0,0.135)';
   ctx.fillRect(0,0,W,H);
   ctx.globalCompositeOperation = 'lighter';
   ctx.lineCap = 'round';
@@ -289,7 +289,7 @@ function autoFire(){
   if(reduce || document.hidden) return;
   rocket(rnd(W*0.14, W*0.86));
   if(Math.random() < 0.35) setTimeout(function(){ rocket(rnd(W*0.12, W*0.9)); }, 420);
-  autoTimer = setTimeout(autoFire, rnd(1500, 2600));
+  autoTimer = setTimeout(autoFire, rnd(1100, 1900));
 }
 
 /* ================= typing ================= */
